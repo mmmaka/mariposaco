@@ -1,3 +1,10 @@
+// Email links: written into the page by script, so bots reading the HTML can't collect the address
+document.querySelectorAll('.js-email').forEach((a) => {
+  const email = a.dataset.user + '@' + a.dataset.domain;
+  a.href = 'mailto:' + email;
+  a.textContent = email;
+});
+
 // Nav scroll effect
 const nav = document.getElementById('nav');
 window.addEventListener('scroll', () => {
@@ -82,8 +89,18 @@ if (form) {
       setStatus("Got it! I'll be in touch within 48 hours.", 'success');
       btn.disabled = false;
     } catch {
-      setStatus("Something went wrong sending that. Email me at studio@themariposa.co and I'll get right back to you.", 'error');
+      setStatus("Something went wrong sending that. Email me at " + ['studio', 'themariposa.co'].join('@') + " and I'll get right back to you.", 'error');
       btn.disabled = false;
     }
   });
 }
+// Work cards: one click (or tap) anywhere on a card opens its project
+document.querySelectorAll('.work-card').forEach((card) => {
+  const link = card.querySelector('a[href]');
+  if (!link) return;
+  card.addEventListener('click', (e) => {
+    if (e.target.closest('a')) return;
+    if (link.target === '_blank') window.open(link.href, '_blank', 'noopener');
+    else window.location.href = link.href;
+  });
+});

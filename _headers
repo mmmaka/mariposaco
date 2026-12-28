@@ -1,0 +1,10 @@
+# Keep the pricing page and PDF out of Google search results.
+# They still open for anyone who has the link.
+/Mariposa-Co-Web-Pricing.pdf
+  X-Robots-Tag: noindex
+
+/web-pricing
+  X-Robots-Tag: noindex
+
+/web-pricing.html
+  X-Robots-Tag: noindex

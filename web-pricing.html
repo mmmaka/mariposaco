@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Web Services and Pricing | Mariposa Co.</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Website builds, monthly care plans, and quick fixes for Boston small businesses, from Mariposa Co.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400;1,6..96,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --cream: #F2EBE1; --warm-white: #F8F4EE; --sand: #E6DCD2; --clay: #C9A9A0;
+    --bark: #5E2430; --charcoal: #2B2220; --muted: #6B5E58; --accent: #7A2E3A;
+    --serif: 'Bodoni Moda', Georgia, serif; --sans: 'Jost', system-ui, sans-serif;
+  }
+  html { background: var(--cream); }
+  body { font-family: var(--sans); font-weight: 300; color: var(--charcoal); line-height: 1.6; font-size: 14px; }
+  .sheet { max-width: 816px; margin: 2rem auto; background: var(--warm-white); padding: 40px 56px 32px; border: 0.5px solid var(--sand); }
+  .num { font-variant-numeric: lining-nums; }
+
+  header { display: flex; justify-content: space-between; align-items: flex-start; padding-bottom: 16px; border-bottom: 0.5px solid var(--sand); margin-bottom: 20px; }
+  .mark { font-family: var(--serif); font-size: 22px; color: var(--charcoal); text-decoration: none; }
+  .mark em { color: var(--accent); }
+  .eyebrow { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); font-weight: 400; }
+  header .eyebrow { margin-top: 8px; text-align: right; line-height: 1.7; color: var(--bark); }
+
+  h1 { font-family: var(--serif); font-weight: 400; font-size: 38px; line-height: 1.1; margin: 0 0 10px; }
+  h1 em { color: var(--accent); }
+  .intro { color: var(--bark); max-width: 600px; margin-bottom: 22px; }
+
+  section { margin-bottom: 20px; }
+  .two { margin-top: 2px; }
+  h2 { font-family: var(--serif); font-weight: 400; font-size: 21px; margin-bottom: 2px; }
+  .sub { color: var(--bark); font-size: 13px; margin-bottom: 12px; }
+
+  .builds { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .card { background: var(--cream); padding: 16px 16px 14px; display: flex; flex-direction: column; border-top: 1px solid var(--sand); }
+  .card.feature { border-top: 2px solid var(--accent); }
+  .card .eyebrow { font-size: 10px; margin-bottom: 6px; }
+  .card h3 { font-family: var(--serif); font-weight: 400; font-size: 18px; }
+  .card .best { font-size: 12px; color: var(--bark); margin-bottom: 8px; }
+  .card ul { list-style: none; font-size: 12.5px; line-height: 1.5; margin-bottom: 12px; }
+  .card li { padding-left: 12px; position: relative; margin-bottom: 3px; }
+  .card li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 4px; height: 4px; background: var(--clay); }
+  .price { margin-top: auto; font-family: var(--serif); font-size: 26px; color: var(--accent); line-height: 1; font-variant-numeric: lining-nums; }
+  .price small { font-family: var(--sans); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--bark); margin-right: 4px; }
+  .time { font-size: 11.5px; color: var(--bark); margin-top: 6px; }
+  .includes { margin-top: 12px; font-size: 12.5px; color: var(--bark); }
+  .includes strong { font-weight: 500; color: var(--charcoal); }
+
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  .rows { border-top: 0.5px solid var(--sand); }
+  .row { display: flex; justify-content: space-between; gap: 16px; padding: 6px 0; border-bottom: 0.5px solid var(--sand); }
+  .row h4 { font-weight: 400; font-size: 13.5px; }
+  .row p { font-size: 12px; color: var(--bark); line-height: 1.45; }
+  .row .amt { font-family: var(--serif); font-size: 17px; color: var(--accent); white-space: nowrap; font-variant-numeric: lining-nums; }
+  .row .amt span { font-family: var(--sans); font-size: 11px; color: var(--bark); }
+  .note { font-size: 11.5px; color: var(--bark); margin-top: 8px; }
+
+  .how { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; counter-reset: step; }
+  .how div { font-size: 12px; color: var(--bark); }
+  .how div::before { counter-increment: step; content: "0" counter(step); display: block; font-family: var(--serif); font-size: 20px; color: var(--clay); margin-bottom: 2px; font-variant-numeric: lining-nums; }
+  .how strong { display: block; font-weight: 400; color: var(--charcoal); font-size: 13px; }
+
+  footer { margin-top: 18px; padding-top: 14px; border-top: 0.5px solid var(--sand); display: flex; justify-content: space-between; align-items: flex-end; }
+  footer .cta { font-family: var(--serif); font-size: 19px; }
+  footer .cta em { color: var(--accent); }
+  footer .process { font-size: 12px; color: var(--bark); max-width: 520px; margin-top: 4px; }
+  footer .contact { text-align: right; font-size: 12.5px; color: var(--bark); line-height: 1.7; }
+  footer a { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--clay); }
+
+  @media (max-width: 700px) {
+    .sheet { margin: 0; padding: 32px 22px; border: 0; }
+    header { flex-direction: column; gap: 10px; }
+    header .eyebrow { text-align: left; }
+    h1 { font-size: 30px; }
+    .builds, .two, .how { grid-template-columns: 1fr; }
+    footer { flex-direction: column; align-items: flex-start; gap: 12px; }
+    footer .contact { text-align: left; }
+  }
+  @page { size: letter; margin: 0; }
+  @media print {
+    html, body { background: var(--warm-white); }
+    .sheet { margin: 0; border: 0; max-width: none; width: 8.5in; min-height: 11in; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+<main class="sheet">
+  <header>
+    <a class="mark" href="/">Mariposa <em>Co.</em></a>
+    <p class="eyebrow">Web services<br>Boston, MA</p>
+  </header>
+
+  <h1>A website that works <em>as hard as you do</em></h1>
+  <p class="intro">Websites for local businesses, built with care and kept running every month. Clear prices and a real person you can text.</p>
+
+  <section>
+    <h2>Website builds</h2>
+    <div class="builds" style="margin-top:10px">
+      <div class="card">
+        <p class="eyebrow">Starter</p>
+        <h3>One page</h3>
+        <p class="best">For new or very small businesses</p>
+        <ul>
+          <li>About, services, hours, map</li>
+          <li>Contact form</li>
+          <li>Mobile friendly</li>
+          <li>Basic Google setup</li>
+        </ul>
+        <p class="price">$600</p>
+        <p class="time">About 1 week</p>
+      </div>
+      <div class="card feature">
+        <p class="eyebrow">Standard · Most popular</p>
+        <h3>Up to 5 pages</h3>
+        <p class="best">For most local businesses</p>
+        <ul>
+          <li>Custom design for your brand</li>
+          <li>Photo gallery</li>
+          <li>Contact or booking form</li>
+          <li>SEO basics and Google profile</li>
+        </ul>
+        <p class="price">$900</p>
+        <p class="time">2 to 3 weeks</p>
+      </div>
+      <div class="card">
+        <p class="eyebrow">Plus</p>
+        <h3>Book or sell online</h3>
+        <p class="best">For bookings or online orders</p>
+        <ul>
+          <li>Everything in Standard</li>
+          <li>Online booking or a small shop</li>
+          <li>Pages you can update yourself</li>
+        </ul>
+        <p class="price"><small>From</small>$1,800</p>
+        <p class="time">3 to 5 weeks</p>
+      </div>
+    </div>
+    <p class="includes"><strong>Every build includes</strong> 2 rounds of changes, 30 days of fixes after launch, a short walkthrough so you can make small edits, and your first month of care free. Domain and hosting are billed by the provider, usually $10 to $30 a month.</p>
+  </section>
+
+  <section class="two">
+    <div>
+      <h2>Monthly care</h2>
+      <p class="sub">Your site kept updated, backed up, and working.</p>
+      <div class="rows">
+        <div class="row"><div><h4>Basic</h4><p>Updates, backups, monitoring, 30 min of edits</p></div><p class="amt">$75<span> /mo</span></p></div>
+        <div class="row"><div><h4>Standard</h4><p>Basic plus 1 hour of edits and Google listing upkeep</p></div><p class="amt">$100<span> /mo</span></p></div>
+      </div>
+      <p class="note">Month to month. Cancel anytime with 2 weeks notice. Extra work is $50 an hour.</p>
+    </div>
+    <div>
+      <h2>Quick fixes</h2>
+      <p class="sub">One time jobs, usually done within a few days.</p>
+      <div class="rows">
+        <div class="row"><h4>Google Business Profile setup</h4><p class="amt">$125</p></div>
+        <div class="row"><h4>Google listing cleanup</h4><p class="amt">$75</p></div>
+        <div class="row"><h4>Website content update</h4><p class="amt">$100</p></div>
+        <div class="row"><h4>Contact or booking form</h4><p class="amt">$100</p></div>
+        <div class="row"><h4>Speed and security tune up</h4><p class="amt">$150</p></div>
+        <div class="row"><h4>Mobile fix</h4><p class="amt"><span>from </span>$150</p></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div><p class="cta">Let's make your site <em>feel right.</em></p><p class="process">Free 15 minute chat, then a written quote. Builds are 50% to start, 50% at launch.</p></div>
+    <p class="contact"><a href="#" class="js-email" data-user="studio" data-domain="themariposa.co">studio [at] themariposa.co</a><br>themariposa.co</p>
+  </footer>
+</main>
+<script>
+document.querySelectorAll('.js-email').forEach(function (a) {
+  var e = a.dataset.user + '@' + a.dataset.domain;
+  a.href = 'mailto:' + e;
+  a.textContent = e;
+});
+</script>
+</body>
+</html>
